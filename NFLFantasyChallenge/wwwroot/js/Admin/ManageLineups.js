@@ -70,9 +70,14 @@ function updateBalance(userId) {
 
     let dto = {
         UserId: userId,
-        Name: row.find('.balance-name').text(),
-        Balance: row.find('.balance-amount').val()
+        Name: row.find('.balance-name').text()        
     };
+
+    let balanceStr = row.find('.balance-amount').val();
+
+    let balance = balanceStr === '' ? 0 : parseFloat(balanceStr);
+
+    dto.Balance = balance;
 
     let urll = '/api/admin/UpdateUserBalance';
 

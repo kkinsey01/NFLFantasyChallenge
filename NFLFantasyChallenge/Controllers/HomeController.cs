@@ -89,5 +89,11 @@ namespace NFLFantasyChallenge.Controllers
         {
             return View();
         }
+
+        [Authorize]
+        public IActionResult AccountStatus()
+        {
+            return View();
+        }
     }
 }
