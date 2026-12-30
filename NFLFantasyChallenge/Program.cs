@@ -30,6 +30,7 @@ namespace NFLFantasyChallenge
             builder.Services.AddScoped<IEmailService, EmailService>();
             builder.Services.AddScoped<ILineupControlService, LineupControlService>();
             builder.Services.AddScoped<ILeaderboardService, LeaderboardService>();
+            builder.Services.AddScoped<IWebService, WebService>();
 
             builder.Services.AddScoped<ScoreService>();
             builder.Services.AddScoped<DbSeeder>();

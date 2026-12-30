@@ -14,11 +14,14 @@ namespace NFLFantasyChallenge.API.Controllers
     {
         private readonly ILineupControlService _lineupControlService;
         private readonly ILeaderboardService _leaderboardService;
+        private readonly IWebService _webService;
 
-        public WebController(ILineupControlService lineupControlService, ILeaderboardService leaderboardService)
+        public WebController(ILineupControlService lineupControlService, ILeaderboardService leaderboardService,
+            IWebService webService)
         {
             _lineupControlService = lineupControlService;
-            _leaderboardService = leaderboardService;   
+            _leaderboardService = leaderboardService;
+            _webService = webService;
         }
 
         [Authorize]
@@ -120,6 +123,19 @@ namespace NFLFantasyChallenge.API.Controllers
             }
             var leaderboard = await _leaderboardService.GetLeaderboard(userId);
             return Ok(leaderboard);
+        }
+
+        [Authorize]
+        [HttpGet("GetAccountStatus")]
+        public async Task<IActionResult> GetAccountStatus()
+        {
+            var userIdStr = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userIdStr == null || !int.TryParse(userIdStr, out var userId))
+            {
+                return Problem();
+            }
+            var accountStatus = await _webService.GetAccountStatus(userId);
+            return Ok(accountStatus);
         }
     }
 }
