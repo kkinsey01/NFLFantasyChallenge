@@ -5,7 +5,6 @@
 function showError(defaultMsg, xhr) {
     toastr.error(
         xhr?.responseJSON?.detail
-        ?? xhr?.responseText
         ?? defaultMsg
     );
 }

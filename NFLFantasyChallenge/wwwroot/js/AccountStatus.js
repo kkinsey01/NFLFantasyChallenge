@@ -29,7 +29,7 @@ function fillAccountStatus(accountStatus) {
     } else if (accountStatus.Lineup1Status == "Approval") {
         lineup1badgeEle.addClass('bg-warning');
         lineup1StatusEle.text('Pending Approval');
-    } else if (accountStatus.Lineup1Status == "Finalized") {
+    } else if (accountStatus.Lineup1Status == "Finalized" || accountStatus.Lineup1Status == "Payment") {
         lineup1badgeEle.addClass('bg-success');
         lineup1StatusEle.text('Approved');
     }

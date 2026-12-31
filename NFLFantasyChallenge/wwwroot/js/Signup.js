@@ -30,6 +30,9 @@ function submit() {
         Email: $('#SignupEmail').val()
     };
 
+    $('#SignupFormSubmit').prop('disabled', true);
+    $('#SignupFormCancel').prop('disabled', true);
+
     var urll = '/api/auth/signup';
 
     $.ajax({
@@ -39,9 +42,19 @@ function submit() {
         contentType: 'application/json',
         success: function (data) {
             toastr.success("Successfully Signed Up!");
+
+            $('#SignupFullName').val('');
+            $("#SignupUsername").val('');
+            $('#SignupPassword').val('');
+            $('#SignupConfirmPassword').val('');
+            $('#SignupEmail').val('');
         },
         error: function (data) {
             showError("Error signing up", data);
+        },
+        complete: function (data) {
+            $('#SignupFormSubmit').prop('disabled', false);
+            $('#SignupFormCancel').prop('disabled', false);
         }
     })
 }

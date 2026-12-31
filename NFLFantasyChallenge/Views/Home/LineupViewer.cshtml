@@ -1,5 +1,5 @@
 ﻿@section Scripts {
-    <script src="~/js/LineupViewer.js"></script>
+    <script src="~/js/LineupViewer.js" asp-append-version="true"></script>
 }
 
 <div class="mx-auto">
@@ -105,9 +105,9 @@
             <span class="fw-bold mx-2 player-team" style="width: 29px;"></span>
         </div>
         <div class="d-flex">
-            <button class="btn btn-success add-player-btn" style="width:85px;">Add</button>
-            <button class="btn btn-info view-player-btn" style="width:85px;">View</button>
-            <button class="btn btn-danger remove-player-btn" style="width:85px;">Remove</button>
+            <button class="btn btn-success add-player-btn" style="width:85px;" disabled>Add</button>
+            <button class="btn btn-info view-player-btn" style="width:85px;" disabled>View</button>
+            <button class="btn btn-danger remove-player-btn" style="width:85px;" disabled>Remove</button>
         </div>
     </div>
 </template>
