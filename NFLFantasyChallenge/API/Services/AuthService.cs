@@ -3,6 +3,7 @@ using NFLFantasyChallenge.API.DTOs.Auth;
 using NFLFantasyChallenge.API.Services.Interfaces;
 using NFLFantasyChallenge.Middleware;
 using NFLFantasyChallenge.Models;
+using System.Data;
 
 namespace NFLFantasyChallenge.API.Services;
 
@@ -37,17 +38,20 @@ public class AuthService : IAuthService
             throw new FantasyAPIException("Passwords do not match");
         }
         var registrationTime = DateTime.Now;
+        
+        var role = await _context.Roles.FirstAsync(w => w.RoleName == "Player");
 
-        var newRegistration = new PendingRegistration()
+        var newUser = new User()
         {
-            FullName = signupDTO.FullName,
             Username = signupDTO.Username,
             Password = BCrypt.Net.BCrypt.HashPassword(signupDTO.Password),
+            FullName = signupDTO.FullName,
             Email = signupDTO.Email,
-            RegistrationTime = registrationTime.ToUniversalTime()
+            Balance = 20,
+            Role = role
         };
 
-        _context.PendingRegistrations.Add(newRegistration);
+        _context.Users.Add(newUser);
         await _context.SaveChangesAsync();
 
         //await _emailService.SendNewRegistrationEmail(signupDTO.Username, registrationTime);
