@@ -50,7 +50,7 @@ public class AuthService : IAuthService
         _context.PendingRegistrations.Add(newRegistration);
         await _context.SaveChangesAsync();
 
-        await _emailService.SendNewRegistrationEmail(signupDTO.Username, registrationTime);
+        //await _emailService.SendNewRegistrationEmail(signupDTO.Username, registrationTime);
     }
 
     public async Task<UserLoginModel> Login(LoginDTO loginDTO)

@@ -372,7 +372,7 @@ public class AdminService : IAdminService
 
         await _context.SaveChangesAsync();
 
-        await _emailService.SendApprovedRegistrationMessage(newUser);
+        //await _emailService.SendApprovedRegistrationMessage(newUser);
     }
 
     public async Task DenyPendingRegistration(int registrationId)
